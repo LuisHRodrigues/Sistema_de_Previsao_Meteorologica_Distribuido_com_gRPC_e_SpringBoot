@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.watherGRP";
+option java_outer_classname = "WeatherProto";
+
+service WeatherService {
+    
+    rpc GetTemperatura (ReqCidade) returns (RespostaTempCidade);
+
+    rpc GetPrevisao (ReqCidade) returns (RespostaPrevisaoCincoDias);
+
+    rpc ListarCidadesCadastradas (Empty) returns (ListaDeCidades);
+
+    rpc AddCidade (ReqAdicionarCidade) returns (RespostaAdicionarCidade);
+
+    rpc GetEstatisticasCidade (ReqCidade) returns (RespostaEstatistica);
+}
+
+message Empty {}
+
+message ReqCidade {
+    string name = 1;
+}
+
+message ReqAdicionarCidade {
+    string name = 1;
+    double temperatura = 2;
+}
+
+message RespostaAdicionarCidade {
+    string mensagem = 1;
+}
+
+message RespostaTempCidade {
+    string cidade = 1;
+    double temperatura = 2;
+}
+
+message PrevisaoDoDia {
+    string dia = 1;
+    double temperatura = 2;
+}
+
+message RespostaPrevisaoCincoDias {
+    string cidade = 1;
+    repeated PrevisaoDoDia previsao = 2;
+}
+
+message ListaDeCidades {
+    repeated string cidades = 1;
+}
+
+message RespostaEstatistica {
+    string cidade = 1;
+    double media = 2;
+    double minima = 3;
+    double maxima = 4;
+}
